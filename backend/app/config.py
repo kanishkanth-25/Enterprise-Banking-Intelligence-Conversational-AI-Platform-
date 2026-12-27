@@ -25,3 +25,6 @@ ALLOWED_ORIGINS = [
     for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
     if origin.strip()
 ]
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
+TAVILY_MCP_URL = os.getenv("TAVILY_MCP_URL", "http://127.0.0.1:8001/mcp")
+TAVILY_MAX_RESULTS = int(os.getenv("TAVILY_MAX_RESULTS", "5"))

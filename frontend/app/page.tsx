@@ -27,6 +27,7 @@ export default function Home() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [advancedSearch, setAdvancedSearch] = useState(false);
   const [isSending, setIsSending] = useState(false);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -49,6 +50,7 @@ export default function Home() {
         const formData = new FormData();
         formData.append("session_id", "web-demo-session");
         formData.append("message", question);
+        formData.append("advanced_search", String(advancedSearch));
         formData.append("image", imageToSend);
         response = await fetch(`${API_URL}/api/chat/image`, {
           method: "POST",
@@ -61,6 +63,7 @@ export default function Home() {
           body: JSON.stringify({
             session_id: "web-demo-session",
             message: question,
+            advanced_search: advancedSearch,
           }),
         });
       }
@@ -167,7 +170,9 @@ export default function Home() {
           )}
           {isSending && (
             <p className="self-start rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500">
-              Searching documents and preparing an answer…
+              {advancedSearch
+                ? "Searching documents and the live web, then preparing an answer…"
+                : "Searching documents and preparing an answer…"}
             </p>
           )}
         </div>
@@ -203,6 +208,15 @@ export default function Home() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+              <input
+                type="checkbox"
+                checked={advancedSearch}
+                onChange={(event) => setAdvancedSearch(event.target.checked)}
+                className="size-4 accent-emerald-700"
+              />
+              Advanced Search
+            </label>
             <label
               htmlFor="chat-image"
               className="cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
