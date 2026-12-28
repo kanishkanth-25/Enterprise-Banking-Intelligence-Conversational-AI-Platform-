@@ -399,61 +399,6 @@ cd backend
 python -m compileall app
 ```
 
-## Docker setup
-
-Docker Compose runs PostgreSQL, FastAPI, the Tavily MCP server, and the Next.js frontend.
-
-Before starting, ensure `backend/.env` exists and contains the Groq and optional Tavily credentials:
-
-```dotenv
-GROQ_API_KEY=your_groq_api_key
-TAVILY_API_KEY=your_tavily_api_key
-```
-
-The compose file supplies the container database URL, Tavily MCP URL, allowed frontend origins, and Tesseract executable automatically.
-
-Build and start the complete stack:
-
-```powershell
-cd "E:\PROJECTS\AI CHATBOT"
-docker compose up --build
-```
-
-Start the stack in the background:
-
-```powershell
-docker compose up --build -d
-```
-
-Rebuild only the application containers:
-
-```powershell
-docker compose build backend tavily-mcp frontend
-docker compose up -d
-```
-
-Stop the containers:
-
-```powershell
-docker compose down
-```
-
-Remove containers and the PostgreSQL data volume:
-
-```powershell
-docker compose down -v
-```
-
-Container endpoints:
-
-- Frontend: http://localhost:3000
-- FastAPI: http://localhost:8000
-- Swagger: http://localhost:8000/docs
-- Tavily MCP: http://localhost:8001/mcp
-- PostgreSQL: localhost:5432
-
-The compose stack mounts `data/` and `vector_indexes/` into the backend container. On first startup, FastAPI automatically builds the vector index from documents in `data/` if `index.faiss` is missing. Populate `data/` or use the upload endpoint before chat retrieval. The PostgreSQL data is stored in the `postgres_data` named volume.
-
 ## Project assessment
 
 The current project assessment reports **92% Recall@5** and **0.84 MRR@5** across the 1,579-chunk banking-document index. These metrics describe the indexed banking-document retrieval setup; they are not replacement guarantees for every new document or domain.

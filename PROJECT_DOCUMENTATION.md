@@ -224,7 +224,7 @@ The upload interface reports the filename, pages from which text was extracted, 
 | Database | PostgreSQL and SQLAlchemy 2 |
 | External search | Tavily through MCP Streamable HTTP |
 | Observability | LangSmith tracing |
-| Deployment | Docker Compose or local development processes |
+| Deployment | Independent local development processes |
 
 ## 8. API documentation
 
@@ -323,15 +323,34 @@ Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000` in `frontend/.env.local` if the 
 
 The frontend is available at `http://localhost:3000` and the API documentation at `http://127.0.0.1:8000/docs`.
 
-### Docker Compose
+### Run the services independently
 
-From the repository root:
+Start PostgreSQL locally and make sure the `DATABASE_URL` in `backend/.env` points to it. Then open separate PowerShell windows for the services.
+
+Backend API:
 
 ```powershell
-docker compose up --build
+cd "E:\PROJECTS\AI CHATBOT\backend"
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The Compose stack runs PostgreSQL, FastAPI, the optional Tavily MCP service, and the Next.js frontend.
+Optional Tavily MCP server:
+
+```powershell
+cd "E:\PROJECTS\AI CHATBOT\backend"
+.\.venv\Scripts\Activate.ps1
+python -m app.mcp.tavily_server
+```
+
+Frontend:
+
+```powershell
+cd "E:\PROJECTS\AI CHATBOT\frontend"
+npm run dev
+```
+
+The frontend is available at `http://localhost:3000`, the FastAPI API at `http://127.0.0.1:8000`, and the Tavily MCP endpoint at `http://127.0.0.1:8001/mcp`.
 
 ## 11. Repository structure
 
